@@ -1,0 +1,89 @@
+{
+  "title": "FlowForge Overview",
+  "uid": "flowforge-overview",
+  "version": 1,
+  "refresh": "10s",
+  "time": { "from": "now-1h", "to": "now" },
+  "panels": [
+    {
+      "id": 1, "type": "stat", "title": "Jobs Created (total)",
+      "gridPos": { "x": 0, "y": 0, "w": 6, "h": 4 },
+      "targets": [{ "expr": "flowforge_jobs_created_total", "legendFormat": "Jobs" }],
+      "options": { "colorMode": "value", "graphMode": "area" }
+    },
+    {
+      "id": 2, "type": "stat", "title": "Successful Runs (total)",
+      "gridPos": { "x": 6, "y": 0, "w": 6, "h": 4 },
+      "targets": [{ "expr": "flowforge_job_runs_total{status=\"success\"}", "legendFormat": "Success" }],
+      "options": { "colorMode": "value", "graphMode": "area", "thresholds": { "steps": [{ "value": 0, "color": "green" }] } }
+    },
+    {
+      "id": 3, "type": "stat", "title": "Failed Runs (total)",
+      "gridPos": { "x": 12, "y": 0, "w": 6, "h": 4 },
+      "targets": [{ "expr": "flowforge_job_runs_total{status=\"failed\"}", "legendFormat": "Failed" }],
+      "options": { "colorMode": "value", "graphMode": "area", "thresholds": { "steps": [{ "value": 0, "color": "red" }] } }
+    },
+    {
+      "id": 4, "type": "stat", "title": "Active Workers",
+      "gridPos": { "x": 18, "y": 0, "w": 6, "h": 4 },
+      "targets": [{ "expr": "flowforge_workers_active", "legendFormat": "Workers" }],
+      "options": { "colorMode": "value" }
+    },
+    {
+      "id": 5, "type": "stat", "title": "Queue Depth",
+      "gridPos": { "x": 0, "y": 4, "w": 6, "h": 4 },
+      "targets": [{ "expr": "flowforge_queue_depth", "legendFormat": "Immediate" }],
+      "options": { "colorMode": "background" }
+    },
+    {
+      "id": 6, "type": "stat", "title": "Delayed Queue Depth",
+      "gridPos": { "x": 6, "y": 4, "w": 6, "h": 4 },
+      "targets": [{ "expr": "flowforge_queue_delayed_depth", "legendFormat": "Delayed" }],
+      "options": { "colorMode": "background" }
+    },
+    {
+      "id": 7, "type": "stat", "title": "Dead Letter Total",
+      "gridPos": { "x": 12, "y": 4, "w": 6, "h": 4 },
+      "targets": [{ "expr": "flowforge_jobs_dead_letter_total", "legendFormat": "DLQ" }],
+      "options": { "colorMode": "background", "thresholds": { "steps": [{ "value": 0, "color": "yellow" }, { "value": 5, "color": "red" }] } }
+    },
+    {
+      "id": 8, "type": "stat", "title": "Total Retries",
+      "gridPos": { "x": 18, "y": 4, "w": 6, "h": 4 },
+      "targets": [{ "expr": "flowforge_job_retries_total", "legendFormat": "Retries" }],
+      "options": { "colorMode": "value" }
+    },
+    {
+      "id": 9, "type": "timeseries", "title": "Job Runs per Minute",
+      "gridPos": { "x": 0, "y": 8, "w": 12, "h": 8 },
+      "targets": [
+        { "expr": "rate(flowforge_job_runs_total{status=\"success\"}[1m]) * 60", "legendFormat": "Success/min" },
+        { "expr": "rate(flowforge_job_runs_total{status=\"failed\"}[1m]) * 60", "legendFormat": "Failed/min" }
+      ]
+    },
+    {
+      "id": 10, "type": "timeseries", "title": "HTTP Request Rate",
+      "gridPos": { "x": 12, "y": 8, "w": 12, "h": 8 },
+      "targets": [
+        { "expr": "rate(flowforge_http_requests_total[1m]) * 60", "legendFormat": "{{method}} {{path}} {{status_code}}" }
+      ]
+    },
+    {
+      "id": 11, "type": "timeseries", "title": "Job Run Duration (p50 / p95 / p99)",
+      "gridPos": { "x": 0, "y": 16, "w": 12, "h": 8 },
+      "targets": [
+        { "expr": "histogram_quantile(0.50, rate(flowforge_job_run_duration_seconds_bucket[5m]))", "legendFormat": "p50" },
+        { "expr": "histogram_quantile(0.95, rate(flowforge_job_run_duration_seconds_bucket[5m]))", "legendFormat": "p95" },
+        { "expr": "histogram_quantile(0.99, rate(flowforge_job_run_duration_seconds_bucket[5m]))", "legendFormat": "p99" }
+      ]
+    },
+    {
+      "id": 12, "type": "timeseries", "title": "HTTP Latency (p95)",
+      "gridPos": { "x": 12, "y": 16, "w": 12, "h": 8 },
+      "targets": [
+        { "expr": "histogram_quantile(0.95, rate(flowforge_http_request_duration_seconds_bucket[5m]))", "legendFormat": "{{method}} {{path}}" }
+      ]
+    }
+  ],
+  "schemaVersion": 38
+}
