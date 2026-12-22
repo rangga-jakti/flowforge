@@ -1,6 +1,8 @@
 """
-Internal API — called by workers only.
-Phase 3: will add internal API key authentication.
+Internal API, called by workers only.
+
+Every route requires the shared INTERNAL_API_TOKEN in the
+X-Internal-Token header (see app.core.deps.require_internal_token).
 """
 
 import uuid
@@ -10,6 +12,7 @@ from fastapi import APIRouter, Depends, HTTPException, status
 from pydantic import BaseModel
 from sqlalchemy.ext.asyncio import AsyncSession
 
+from app.core.deps import require_internal_token
 from app.core.logging import get_logger
 from app.db.session import get_db
 from app.services.job_service import (
@@ -20,7 +23,11 @@ from app.services.job_service import (
 from app.services.worker_service import WorkerService
 
 logger = get_logger(__name__)
-router = APIRouter(prefix="/internal", tags=["internal"])
+router = APIRouter(
+    prefix="/internal",
+    tags=["internal"],
+    dependencies=[Depends(require_internal_token)],
+)
 
 
 class RunStartedPayload(BaseModel):

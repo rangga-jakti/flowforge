@@ -1,8 +1,8 @@
 """
 Metrics endpoints.
 
-GET /metrics        — Prometheus text format (scraped by Prometheus server)
-GET /v1/metrics     — Human-readable JSON summary for dashboard
+GET /metrics        - Prometheus text format (scraped by Prometheus server)
+GET /v1/metrics     - Human-readable JSON summary for dashboard
 """
 
 import json
@@ -28,7 +28,7 @@ router = APIRouter(tags=["observability"])
 
 @router.get("/metrics", response_class=PlainTextResponse)
 async def prometheus_metrics() -> PlainTextResponse:
-    """Prometheus scrape endpoint — returns metrics in text exposition format."""
+    """Prometheus scrape endpoint - returns metrics in text exposition format."""
     await _refresh_gauges()
     data = generate_latest()
     return PlainTextResponse(content=data.decode("utf-8"), media_type=CONTENT_TYPE_LATEST)
