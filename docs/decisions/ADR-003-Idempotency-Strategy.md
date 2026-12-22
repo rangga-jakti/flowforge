@@ -13,7 +13,7 @@ Support an optional `Idempotency-Key` header/body field on run requests.
 
 **Storage:** Redis key `flowforge:idempotency:{job_id}:{key}` → `run_id`  
 **TTL:** 24 hours  
-**Scope:** Per job (same key on different jobs = different runs — intentional)
+**Scope:** Per job (same key on different jobs = different runs,  intentional)
 
 **Flow:**
 ```
@@ -44,4 +44,4 @@ PostgreSQL unique index on `(job_id, idempotency_key)` would also work, but:
 
 - Idempotency is optional. Requests without a key always create a new run.
 - If Redis is unavailable during idempotency check, the request proceeds without deduplication (fail-open). This is the safer trade-off vs. rejecting all run requests when Redis is down.
-- The 24h TTL means very long delays between duplicate retries (>24h) will not be deduplicated — documented behaviour.
+- The 24h TTL means very long delays between duplicate retries (>24h) will not be deduplicated,  documented behaviour.

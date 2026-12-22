@@ -32,12 +32,12 @@ Phase 1 implements: CREATED, QUEUED, RUNNING, SUCCESS, FAILED.
 
 Phase 2 adds: TIMEOUT, RETRYING, DEAD_LETTER.
 
-CANCELLED is reserved — not yet implemented.
+CANCELLED is reserved,  not yet implemented.
 
 The transition table is defined once in `app/models/job.py` and is the single source of truth.
 
 ## Consequences
 
-- Every worker callback must go through the transition check — no direct DB writes bypassing the service layer.
-- RETRYING is a transient state (immediately transitions to QUEUED) — we track it at the `JobRun` level via `attempt` number rather than a separate run status.
+- Every worker callback must go through the transition check,  no direct DB writes bypassing the service layer.
+- RETRYING is a transient state (immediately transitions to QUEUED),  we track it at the `JobRun` level via `attempt` number rather than a separate run status.
 - `Job.status` is a denormalized view of the latest run's status for fast querying. It is eventually consistent with `JobRun.status`.

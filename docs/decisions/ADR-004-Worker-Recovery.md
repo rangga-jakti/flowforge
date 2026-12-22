@@ -5,7 +5,7 @@
 
 ## Context
 
-Workers can die mid-execution (OOM kill, host failure, network partition). Without recovery, jobs stay in RUNNING state forever — a silent failure that is worse than an explicit error.
+Workers can die mid-execution (OOM kill, host failure, network partition). Without recovery, jobs stay in RUNNING state forever,  a silent failure that is worse than an explicit error.
 
 ## Decision
 
@@ -18,7 +18,7 @@ Workers can die mid-execution (OOM kill, host failure, network partition). Witho
 
 **Why detect in the worker, not the API?**
 
-Having the API detect stale workers requires a background task in the API process. This adds complexity and a failure mode (what if the API crashes during recovery?). Workers are already long-running processes with an event loop — adding a detection coroutine is low-cost.
+Having the API detect stale workers requires a background task in the API process. This adds complexity and a failure mode (what if the API crashes during recovery?). Workers are already long-running processes with an event loop,  adding a detection coroutine is low-cost.
 
 In Phase 3: a dedicated Scheduler service will handle this more reliably.
 
