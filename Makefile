@@ -75,10 +75,10 @@ lint-fix:
 # ─── Quick smoke test (no Docker needed) ─────────────────────────────────────
 
 smoke:
-	@echo "Creating job..."
-	@curl -s -X POST http://localhost:8000/v1/jobs \
-	  -H "Content-Type: application/json" \
-	  -d '{"name":"smoke-test","handler":"flowforge.demo.add","default_payload":{"a":10,"b":32}}' | python -m json.tool
-	@echo ""
 	@echo "Health check..."
+	@curl -s http://localhost:8000/health | python -m json.tool
+	@echo ""
+	@echo "Readiness check..."
 	@curl -s http://localhost:8000/health/ready | python -m json.tool
+	@echo ""
+	@echo "Job endpoints require authentication. See the API walkthrough in README.md."
