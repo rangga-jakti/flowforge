@@ -37,10 +37,15 @@ app = FastAPI(
 )
 
 app.add_middleware(MetricsMiddleware)
+# Exact origins only, configured through CORS_ALLOWED_ORIGINS.
+# Empty by default, so browsers get no cross-origin access until
+# an origin is listed. A wildcard is rejected in settings because
+# credentialed requests must never be combined with "*".
+_cors_origins = settings.cors_allowed_origins
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=["*"] if not settings.is_production else [],
-    allow_credentials=True,
+    allow_origins=_cors_origins,
+    allow_credentials=bool(_cors_origins),
     allow_methods=["*"],
     allow_headers=["*"],
 )
