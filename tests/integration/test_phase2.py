@@ -120,7 +120,7 @@ class TestRetryFlow:
 
             await client.post(f"/internal/runs/{run_id}/started", json={"worker_id": "w1"})
 
-            # Fail attempt 1 — should create attempt 2
+            # Fail attempt 1 - should create attempt 2
             await client.post(f"/internal/runs/{run_id}/failed", json={
                 "error_message": "fail1", "error_type": "Error",
             })
@@ -132,7 +132,7 @@ class TestRetryFlow:
 
             await client.post(f"/internal/runs/{retry_run_id}/started", json={"worker_id": "w1"})
 
-            # Fail attempt 2 — max_retries=1 means only 1 retry → now DLQ
+            # Fail attempt 2 - max_retries=1 means only 1 retry → now DLQ
             await client.post(f"/internal/runs/{retry_run_id}/failed", json={
                 "error_message": "fail2", "error_type": "Error",
             })
@@ -238,7 +238,7 @@ class TestIdempotency:
             # Second request with same key
             run2_resp = await client.post(f"/v1/jobs/{job_id}/run", json={
                 "idempotency_key": "unique-key-abc",
-                "payload": {"data": "second"},  # different payload — should be ignored
+                "payload": {"data": "second"},  # different payload - should be ignored
             })
             assert run2_resp.status_code == 202
             run2_id = run2_resp.json()["id"]

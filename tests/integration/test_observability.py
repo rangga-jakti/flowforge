@@ -35,7 +35,7 @@ class TestMetricsEndpoint:
         Unit coverage is provided by TestJobMetricsIntegration tests.
         """
         import pytest
-        pytest.skip("Requires live PostgreSQL — covered by Docker integration tests")
+        pytest.skip("Requires live PostgreSQL - covered by Docker integration tests")
 
 
 class TestMetricsMiddleware:
