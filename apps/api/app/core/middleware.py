@@ -1,5 +1,5 @@
 """
-Metrics middleware — instruments every HTTP request automatically.
+Metrics middleware - instruments every HTTP request automatically.
 
 Tracks:
 - Request count by method + path + status

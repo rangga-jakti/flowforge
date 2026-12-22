@@ -11,14 +11,16 @@ Usage:
         ...
 """
 
+import hmac
 from datetime import datetime, timezone
 
-from fastapi import Depends, HTTPException, Security, status
-from fastapi.security import HTTPAuthorizationCredentials, HTTPBearer, APIKeyHeader
-from jose import JWTError
+import jwt
+from fastapi import Depends, Header, HTTPException, Security, status
+from fastapi.security import APIKeyHeader, HTTPAuthorizationCredentials, HTTPBearer
 from sqlalchemy import select
 from sqlalchemy.ext.asyncio import AsyncSession
 
+from app.core.config import settings
 from app.core.security import decode_access_token
 from app.db.session import get_db
 from app.models.auth import APIKey, User
@@ -102,7 +104,7 @@ async def get_current_user(
     try:
         payload = decode_access_token(token)
         user_id: str = payload.get("sub", "")
-    except JWTError:
+    except jwt.PyJWTError:
         raise HTTPException(
             status_code=status.HTTP_401_UNAUTHORIZED,
             detail="Invalid or expired token",
@@ -124,3 +126,30 @@ async def get_current_superuser(
     if not current_user.is_superuser:
         raise HTTPException(status_code=status.HTTP_403_FORBIDDEN, detail="Superuser required")
     return current_user
+
+
+async def require_internal_token(
+    x_internal_token: str | None = Header(default=None),
+) -> None:
+    """
+    Guard for /internal/* endpoints, which only workers may call.
+
+    The worker sends the shared INTERNAL_API_TOKEN value in the
+    X-Internal-Token header. Comparison is constant time. The check
+    fails closed: if no token is configured on the API, internal
+    endpoints return 503 instead of opening up. In production the
+    settings validator refuses to start without a token at all.
+    """
+    configured = settings.INTERNAL_API_TOKEN
+    if not configured:
+        raise HTTPException(
+            status_code=status.HTTP_503_SERVICE_UNAVAILABLE,
+            detail="Internal API token is not configured",
+        )
+    if not x_internal_token or not hmac.compare_digest(
+        x_internal_token, configured
+    ):
+        raise HTTPException(
+            status_code=status.HTTP_401_UNAUTHORIZED,
+            detail="Invalid or missing internal token",
+        )

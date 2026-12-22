@@ -1,5 +1,5 @@
 """
-FlowForge Observability — Prometheus metrics.
+FlowForge Observability - Prometheus metrics.
 
 All metrics are defined here as module-level singletons.
 Collectors are updated by middleware and service hooks.
@@ -16,7 +16,7 @@ from prometheus_client import (
     generate_latest,
 )
 
-# Use default registry — prometheus_client manages it globally
+# Use default registry - prometheus_client manages it globally
 registry = CollectorRegistry(auto_describe=True)
 
 # ─── API metrics ──────────────────────────────────────────────────────────────
