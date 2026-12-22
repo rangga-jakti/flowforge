@@ -20,6 +20,12 @@ from app.models.auth import User, APIKey  # noqa: F401
 
 TEST_DATABASE_URL = "sqlite+aiosqlite:///:memory:"
 
+# Matches INTERNAL_API_TOKEN in pyproject.toml / CI. The internal
+# endpoints require this header, the same way the worker sends it.
+INTERNAL_HEADERS = {
+    "X-Internal-Token": "test-internal-token-not-for-production"
+}
+
 
 @pytest_asyncio.fixture(scope="session")
 async def engine():
@@ -49,7 +55,11 @@ async def client(db_session: AsyncSession) -> AsyncGenerator[AsyncClient, None]:
          patch("app.services.job_service.get_existing_run_id", return_value=None), \
          patch("app.services.job_service.store_run_id", new_callable=AsyncMock):
         mock_enqueue.return_value = None
-        async with AsyncClient(transport=ASGITransport(app=app), base_url="http://test") as ac:
+        async with AsyncClient(
+            transport=ASGITransport(app=app),
+            base_url="http://test",
+            headers=INTERNAL_HEADERS,
+        ) as ac:
             yield ac
 
     app.dependency_overrides.clear()
@@ -66,7 +76,11 @@ async def auth_client(db_session: AsyncSession) -> AsyncGenerator[AsyncClient, N
     with patch("app.services.job_service.enqueue_job", new_callable=AsyncMock), \
          patch("app.services.job_service.get_existing_run_id", return_value=None), \
          patch("app.services.job_service.store_run_id", new_callable=AsyncMock):
-        async with AsyncClient(transport=ASGITransport(app=app), base_url="http://test") as ac:
+        async with AsyncClient(
+            transport=ASGITransport(app=app),
+            base_url="http://test",
+            headers=INTERNAL_HEADERS,
+        ) as ac:
             # Register + login
             await ac.post("/v1/auth/register", json={
                 "email": "test@flowforge.dev",
