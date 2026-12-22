@@ -1,5 +1,5 @@
 """
-Worker registry — Redis-backed heartbeat store.
+Worker registry - Redis-backed heartbeat store.
 
 Each worker sends:
     POST /internal/workers/heartbeat

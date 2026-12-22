@@ -1,5 +1,5 @@
 """
-Job service — all business logic for job lifecycle.
+Job service - all business logic for job lifecycle.
 
 Phase 2 additions:
 - Idempotency: duplicate run requests return existing run
