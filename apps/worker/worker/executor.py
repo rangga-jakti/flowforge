@@ -44,7 +44,7 @@ def register_handler(name: str):  # type: ignore[no-untyped-def]
 
 @register_handler("flowforge.demo.echo")
 async def _handler_echo(payload: dict[str, Any]) -> dict[str, Any]:
-    """Echo payload back — useful for testing the pipeline."""
+    """Echo payload back - useful for testing the pipeline."""
     await asyncio.sleep(0.1)
     return {"echo": payload}
 
@@ -60,7 +60,7 @@ async def _handler_add(payload: dict[str, Any]) -> dict[str, Any]:
 
 @register_handler("flowforge.demo.slow")
 async def _handler_slow(payload: dict[str, Any]) -> dict[str, Any]:
-    """Simulate a slow job — used in timeout tests."""
+    """Simulate a slow job - used in timeout tests."""
     duration = payload.get("duration", 10)
     await asyncio.sleep(duration)
     return {"slept_for": duration}
@@ -68,7 +68,7 @@ async def _handler_slow(payload: dict[str, Any]) -> dict[str, Any]:
 
 @register_handler("flowforge.demo.fail")
 async def _handler_fail(payload: dict[str, Any]) -> dict[str, Any]:
-    """Always fails — used in retry/failure tests."""
+    """Always fails - used in retry/failure tests."""
     raise ValueError(payload.get("reason", "intentional failure"))
 
 
@@ -122,7 +122,7 @@ async def execute(
     timeout_seconds: int,
 ) -> ExecutionResult:
     """
-    Execute a handler with timeout. Returns ExecutionResult — never raises.
+    Execute a handler with timeout. Returns ExecutionResult - never raises.
     """
     logger.info("executor_start", handler=handler, timeout=timeout_seconds)
 

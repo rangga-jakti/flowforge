@@ -1,12 +1,15 @@
 """
-HTTP client — worker → internal API.
+HTTP client for worker calls to the internal API.
+
+Every request carries the shared INTERNAL_API_TOKEN in the
+X-Internal-Token header.
 """
 
 from typing import Any
 
 import httpx
 
-from worker.config import settings
+from worker.config import internal_headers, settings
 from worker.logging import get_logger
 
 logger = get_logger(__name__)
@@ -17,7 +20,11 @@ _client: httpx.AsyncClient | None = None
 async def get_client() -> httpx.AsyncClient:
     global _client
     if _client is None or _client.is_closed:
-        _client = httpx.AsyncClient(base_url=settings.API_BASE_URL, timeout=10.0)
+        _client = httpx.AsyncClient(
+            base_url=settings.API_BASE_URL,
+            timeout=10.0,
+            headers=internal_headers(),
+        )
     return _client
 
 
@@ -86,5 +93,5 @@ async def promote_delayed() -> None:
         resp = await client.post("/internal/queue/promote-delayed")
         resp.raise_for_status()
     except Exception:
-        # Non-critical — next tick will retry
+        # Non-critical, the next tick will retry
         pass

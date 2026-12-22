@@ -1,5 +1,5 @@
 """
-FlowForge Worker — Phase 2 (fixed)
+FlowForge Worker - Phase 2 (fixed)
 
 Fixes vs previous:
 - Signal handlers use asyncio.get_running_loop() (not deprecated get_event_loop)
@@ -139,7 +139,7 @@ class Worker:
             return
 
         if result is None:
-            # Timeout — normal, loop again
+            # Timeout - normal, loop again
             return
 
         _, raw_message = result

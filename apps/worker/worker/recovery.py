@@ -20,7 +20,7 @@ from datetime import datetime, timedelta, timezone
 
 import httpx
 
-from worker.config import settings
+from worker.config import internal_headers, settings
 from worker.logging import get_logger
 
 logger = get_logger(__name__)
@@ -36,7 +36,9 @@ class StaleRunRecovery:
     async def _get_client(self) -> httpx.AsyncClient:
         if self._client is None or self._client.is_closed:
             self._client = httpx.AsyncClient(
-                base_url=settings.API_BASE_URL, timeout=10.0
+                base_url=settings.API_BASE_URL,
+                timeout=10.0,
+                headers=internal_headers(),
             )
         return self._client
 
