@@ -53,5 +53,5 @@ class APIKeyResponse(BaseModel):
 
 
 class APIKeyCreatedResponse(APIKeyResponse):
-    """Returned only on creation — includes the plaintext key."""
+    """Returned only on creation - includes the plaintext key."""
     plaintext_key: str = ""
