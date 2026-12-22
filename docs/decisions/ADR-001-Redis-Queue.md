@@ -12,8 +12,8 @@ Options considered: Redis (list + sorted set), RabbitMQ, Kafka, PostgreSQL SKIP 
 
 Use Redis with two data structures:
 
-- **Immediate queue:** `LPUSH` / `BRPOP` on a list — O(1) push/pop, blocking pop is natively supported
-- **Delayed queue:** sorted set (`ZADD` score = Unix timestamp) — enables retry backoff without an external scheduler
+- **Immediate queue:** `LPUSH` / `BRPOP` on a list,  O(1) push/pop, blocking pop is natively supported
+- **Delayed queue:** sorted set (`ZADD` score = Unix timestamp),  enables retry backoff without an external scheduler
 
 ## Reasoning
 
