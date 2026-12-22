@@ -1,8 +1,8 @@
 """
 Auth domain models.
 
-User       — human account (JWT login)
-APIKey     — machine access token (hashed, prefix-based)
+User       - human account (JWT login)
+APIKey     - machine access token (hashed, prefix-based)
 
 Design:
 - Passwords hashed with bcrypt
@@ -45,7 +45,7 @@ class APIKey(Base, UUIDMixin, TimestampMixin):
     )
     name: Mapped[str] = mapped_column(String(255), nullable=False)
 
-    # Stored as SHA-256 hash — never store plaintext
+    # Stored as SHA-256 hash - never store plaintext
     key_hash: Mapped[str] = mapped_column(String(64), unique=True, nullable=False, index=True)
 
     # First 8 chars of key for identification in logs (e.g. "ff_a1b2c3")

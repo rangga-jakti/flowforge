@@ -29,7 +29,7 @@ class JobStatus(StrEnum):
     RUNNING = "RUNNING"
     SUCCESS = "SUCCESS"
     FAILED = "FAILED"
-    # Phase 2 — reserved
+    # Phase 2 - reserved
     RETRYING = "RETRYING"
     TIMEOUT = "TIMEOUT"
     CANCELLED = "CANCELLED"
@@ -61,7 +61,7 @@ def is_valid_transition(current: JobStatus, next_status: JobStatus) -> bool:
 
 
 class Job(Base, UUIDMixin, TimestampMixin):
-    """A job definition — what to run and how."""
+    """A job definition - what to run and how."""
 
     __tablename__ = "jobs"
 
