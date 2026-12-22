@@ -2,8 +2,8 @@
 Redis-backed job queue.
 
 Two queues:
-  1. Immediate: flowforge:jobs         — LPUSH/BRPOP list
-  2. Delayed:   flowforge:jobs:delayed — Sorted set (score = Unix timestamp to process at)
+  1. Immediate: flowforge:jobs         - LPUSH/BRPOP list
+  2. Delayed:   flowforge:jobs:delayed - Sorted set (score = Unix timestamp to process at)
 
 Workers pull from the immediate queue.
 A lightweight scheduler loop promotes delayed jobs to the immediate queue when due.
